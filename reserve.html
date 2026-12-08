@@ -11,7 +11,7 @@
 <script>
 function getOpenDates(){const out=[],d=new Date();d.setHours(0,0,0,0);for(let i=0;i<35&&out.length<12;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()!==1)out.push(x.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}).replace(/^0/,""));}return out}
 const dates=getOpenDates();let date=dates[0],time="",guests=2;
-function getTimes(d){return ["17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30"]}
+function getTimes(d){return ["17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00"]}
 const datesEl=document.getElementById("dates"),timesEl=document.getElementById("times");
 function renderTimes(){timesEl.innerHTML="";time="";getTimes(date).forEach(t=>{let b=document.createElement("button");b.className="btn";b.textContent=t;b.onclick=()=>{time=t;document.querySelectorAll("#times .btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");update()};timesEl.appendChild(b)})}
 dates.forEach((d,i)=>{let b=document.createElement("button");b.className="btn"+(i===0?" active":"");b.textContent=d.replace(" 2026","");b.onclick=()=>{date=d;document.querySelectorAll("#dates .btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderTimes();update()};datesEl.appendChild(b)});
