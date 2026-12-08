@@ -124,7 +124,7 @@ input:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px rgba(113
         <div class="field-grid">
           <div class="field"><label for="customerName">Full name</label><input id="customerName" type="text" autocomplete="name" placeholder="Your name" required></div>
           <div class="field"><label for="customerPhone">Phone number</label><input id="customerPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your phone number" required></div>
-          <div class="field full" id="emailField"><label for="customerEmail">Email address</label><input id="customerEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></div>
+          <div class="field full" id="emailField"><label for="customerEmail">Email address</label><input id="customerEmail" type="email" inputmode="email" autocomplete="email" placeholder="Optional – name@example.com"></div>
         </div>
       </div>
     </section>
@@ -211,11 +211,11 @@ function update(){
   document.getElementById("semail").textContent=email||"—";
   document.getElementById("minus").disabled=guests<=1;
   document.getElementById("plus").disabled=guests>=20;
-  const ok=!!(selectedDate&&selectedTime&&name&&phone&&(mobile||emailValid));
+  const ok=!!(selectedDate&&selectedTime&&name&&phone&&(mobile||!email||emailValid));
   const btn=document.getElementById("submitBtn");
   btn.disabled=!ok;
   if(mobile){btn.textContent="Continue with LINE";btn.className="primary";document.getElementById("note").textContent="Your booking request will be sent to Parma Ari via LINE."}
-  else{btn.textContent="Send Reservation Request";btn.className="primary email";document.getElementById("note").textContent="Your request will be sent to our team for confirmation."}
+  else{btn.textContent="Send Reservation Request";btn.className="primary email";document.getElementById("note").textContent="Your request will be sent to our team for confirmation. Email is optional."}
 }
 document.getElementById("minus").addEventListener("click",()=>{if(guests>1){guests--;update()}});
 document.getElementById("plus").addEventListener("click",()=>{if(guests<20){guests++;update()}});
