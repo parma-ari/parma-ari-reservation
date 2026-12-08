@@ -226,7 +226,7 @@ document.getElementById("submitBtn").addEventListener("click",async()=>{
   const email=document.getElementById("customerEmail").value.trim();
   const btn=document.getElementById("submitBtn");
   const note=document.getElementById("note");
-  if(!selectedDate||!selectedTime||!name||!phone||(!isMobile()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))return;
+  if(!selectedDate||!selectedTime||!name||!phone||(!isMobile()&&email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)))return;
   const message="Reservation request\nName: "+name+"\nGuests: "+guests+"\nTime: "+selectedTime+"\nDate: "+dateLabel(selectedDate)+"\nPhone: "+phone;
   if(isMobile()){window.location.href="https://line.me/R/oaMessage/%40parma.ari/?"+encodeURIComponent(message);return}
   btn.disabled=true;btn.textContent="Sending request…";note.textContent="Sending your reservation request…";
